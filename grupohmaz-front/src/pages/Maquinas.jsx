@@ -108,14 +108,14 @@ export default function Maquinas() {
 
   return (
     <div className="flex flex-col w-full h-full text-zinc-900 dark:text-zinc-100 transition-colors duration-300">
-      <div className="flex justify-between items-center mb-6 px-2">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-6 px-2">
         <div>
           <h2 className="text-2xl font-semibold text-zinc-900 dark:text-white">Máquinas & Produtos</h2>
           <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1">Registo de equipamentos e portfólio de fabrico</p>
         </div>
         <button 
           onClick={() => { handleFecharModal(); setIsModalOpen(true); }}
-          className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md font-medium text-sm transition-colors flex items-center gap-2 cursor-pointer shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-900"
+          className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-lg font-medium text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 w-full sm:w-auto"
         >
           <Plus size={16} /> Nova Máquina
         </button>
@@ -135,8 +135,8 @@ export default function Maquinas() {
           </div>
         </div>
 
-        <div className="overflow-x-auto w-full min-h-[240px] pb-12">
-          <table className="w-full text-sm">
+        <div className="overflow-x-auto custom-scrollbar w-full min-h-[240px] pb-12">
+          <table className="w-full text-sm min-w-[600px]">
             <thead className="text-xs text-zinc-500 dark:text-zinc-400 uppercase border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-[#121214]">
               <tr>
                 <th className="px-6 py-4 font-medium text-left">Modelo / Nome</th>
@@ -174,7 +174,7 @@ export default function Maquinas() {
                           onClick={() => setMenuAberto(menuAberto === prod.id ? null : prod.id)}
                           aria-label={`Ações para ${prod.nome}`}
                           aria-expanded={menuAberto === prod.id}
-                          className={`p-1.5 rounded-md transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                          className={`p-2 rounded-md transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 min-h-[38px] min-w-[38px] flex items-center justify-center ${
                             menuAberto === prod.id 
                               ? 'bg-zinc-200 dark:bg-zinc-800 text-zinc-900 dark:text-white' 
                               : 'text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/50'

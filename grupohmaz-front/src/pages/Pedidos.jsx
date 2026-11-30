@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Plus, MonitorPlay, MoreHorizontal, Package, Calendar, GripVertical, Minimize2, Link2, Check, Edit2 } from 'lucide-react';
+import { Plus, MonitorPlay, MoreHorizontal, Package, Calendar, GripVertical, Minimize2, Link2, Check, Edit2, ChevronLeft, ChevronRight } from 'lucide-react';
 import OrderDrawer from '../components/OrderDrawer';
 import { supabase } from '../supabaseClient';
 
@@ -120,6 +120,35 @@ export default function Pedidos() {
     setDropTarget({ colId: null, index: null });
   };
 
+  const mudarStatusRapido = async (e, pedido, currentColId, direcao) => {
+    e.stopPropagation();
+    const colIds = colunasIniciais.map(c => c.id);
+    const currentIndex = colIds.indexOf(currentColId);
+    const nextIndex = currentIndex + direcao;
+
+    if (nextIndex < 0 || nextIndex >= colIds.length) return;
+    const targetColId = colIds[nextIndex];
+
+    setColunas((prevCols) => {
+      const novasColunas = prevCols.map((col) => ({ ...col, pedidos: [...col.pedidos] }));
+      const colOrigem = novasColunas.find((c) => c.id === currentColId);
+      const colDestino = novasColunas.find((c) => c.id === targetColId);
+
+      const sourceIndex = colOrigem.pedidos.findIndex((p) => p.id === pedido.id);
+      if (sourceIndex !== -1) {
+        colOrigem.pedidos.splice(sourceIndex, 1);
+      }
+      colDestino.pedidos.push({ ...pedido, statusOriginal: targetColId });
+      return novasColunas;
+    });
+
+    try {
+      await supabase.from('pedidos').update({ status: targetColId }).eq('id', pedido.dbId);
+    } catch (err) {
+      console.error('Erro ao atualizar status rápido:', err.message);
+    }
+  };
+
   const copiarLinkTV = () => {
     navigator.clipboard?.writeText(`${window.location.origin}/pedidos?tv=true`);
     setCopiado(true);
@@ -162,7 +191,7 @@ export default function Pedidos() {
             key={coluna.id} 
             onDragOver={(e) => handleDragOverColumn(e, coluna.id, coluna.pedidos.length)} 
             onDrop={(e) => handleDrop(e, coluna.id)} 
-            className={`shrink-0 w-[280px] sm:w-[320px] xl:flex-1 xl:w-auto snap-center bg-white dark:bg-[#121214] rounded-xl border border-zinc-200 dark:border-zinc-800/80 border-t-2 ${coluna.borda} p-3 flex flex-col h-full min-h-[400px] transition-colors shadow-sm ${dropTarget.colId === coluna.id ? 'bg-zinc-100 dark:bg-zinc-900/50 border-zinc-400 dark:border-zinc-700' : ''}`}
+            className={`shrink-0 w-[85vw] sm:w-[320px] lg:flex-1 snap-center bg-white dark:bg-[#121214] rounded-xl border border-zinc-200 dark:border-zinc-800/80 border-t-2 ${coluna.borda} p-3 flex flex-col h-full min-h-[400px] transition-colors shadow-sm ${dropTarget.colId === coluna.id ? 'bg-zinc-100 dark:bg-zinc-900/50 border-zinc-400 dark:border-zinc-700' : ''}`}
           >
             <div className="flex items-center justify-between mb-3 px-1 shrink-0">
               <div className="flex items-center gap-2">
@@ -217,7 +246,29 @@ export default function Pedidos() {
                           )}
                         </div>
                       </div>
-                      <div className="flex justify-between items-center text-[11px] border-t border-zinc-200 dark:border-zinc-800/80 pt-2.5 text-zinc-500 dark:text-zinc-400">
+                      <div className="flex items-center justify-between border-t border-zinc-200 dark:border-zinc-800/80 pt-2 mt-2">
+                        <button
+                          onClick={(e) => mudarStatusRapido(e, pedido, coluna.id, -1)}
+                          disabled={coluna.id === colunasIniciais[0].id}
+                          className="flex items-center gap-1 text-[11px] text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 disabled:opacity-30 disabled:pointer-events-none py-1 px-2 rounded bg-zinc-200/50 dark:bg-zinc-800/50 cursor-pointer"
+                          title="Mover para etapa anterior"
+                        >
+                          <ChevronLeft size={13} /> Anterior
+                        </button>
+
+                        <span className="text-[10px] text-zinc-400 dark:text-zinc-500 hidden sm:inline">Toque rápido</span>
+
+                        <button
+                          onClick={(e) => mudarStatusRapido(e, pedido, coluna.id, 1)}
+                          disabled={coluna.id === colunasIniciais[colunasIniciais.length - 1].id}
+                          className="flex items-center gap-1 text-[11px] text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 disabled:opacity-30 disabled:pointer-events-none py-1 px-2 rounded bg-zinc-200/50 dark:bg-zinc-800/50 cursor-pointer"
+                          title="Mover para próxima etapa"
+                        >
+                          Próxima <ChevronRight size={13} />
+                        </button>
+                      </div>
+
+                      <div className="flex justify-between items-center text-[11px] border-t border-zinc-200 dark:border-zinc-800/80 pt-2.5 mt-2 text-zinc-500 dark:text-zinc-400">
                         <span className="flex items-center gap-1"><Calendar size={12} /> {pedido.prazo}</span>
                         {pedido.condicao_pagamento === 'parcelado' && (
                           <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-900/50">

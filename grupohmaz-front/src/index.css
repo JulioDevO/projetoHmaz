@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+  }
+}
+
 /* Scrollbar Customizada */
 ::-webkit-scrollbar {
   width: 6px;

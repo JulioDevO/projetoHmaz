@@ -80,12 +80,12 @@ function VisaoOperacional() {
 
   if (loading) {
     return (
-      <div className="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 animate-slide-up">
+      <div className="p-2 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 animate-slide-up">
         <div className="h-32 bg-zinc-200 dark:bg-zinc-800 rounded-xl animate-skeleton"></div>
         <div className="h-32 bg-zinc-200 dark:bg-zinc-800 rounded-xl animate-skeleton"></div>
         <div className="h-32 bg-zinc-200 dark:bg-zinc-800 rounded-xl animate-skeleton"></div>
         <div className="h-32 bg-zinc-200 dark:bg-zinc-800 rounded-xl animate-skeleton"></div>
-        <div className="col-span-1 lg:col-span-4 h-64 bg-zinc-200 dark:bg-zinc-800 rounded-xl animate-skeleton"></div>
+        <div className="col-span-1 sm:col-span-2 lg:grid-cols-4 h-64 bg-zinc-200 dark:bg-zinc-800 rounded-xl animate-skeleton"></div>
       </div>
     );
   }
@@ -213,7 +213,7 @@ function VisaoOperacional() {
     <div className="animate-slide-up duration-500">
       
       {/* KPIs SUPERIORES */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
         <div className="bg-white dark:bg-[#121214] p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-sm flex flex-col justify-between">
           <div className="flex justify-between items-start">
             <div><p className="text-zinc-500 dark:text-zinc-400 text-sm font-medium">Receita Bruta Global</p><h3 className="text-2xl font-bold text-zinc-900 dark:text-white mt-1">{formatarMoeda(totalReceita)}</h3></div>
@@ -340,21 +340,23 @@ function VisaoOperacional() {
             </select>
           </div>
 
-          <div className="flex-1 flex items-end justify-between gap-1 sm:gap-2 h-52 px-1 border-b border-zinc-200 dark:border-zinc-800/50 pb-2 mt-4">
-            {projecao.map((item, i) => (
-              <div key={i} className="flex-1 flex flex-col items-center justify-end gap-2 h-full group min-w-0">
-                <div className="opacity-0 group-hover:opacity-100 transition-opacity text-[11px] font-medium bg-zinc-900 dark:bg-zinc-800 text-white px-2 py-1 rounded shadow-md z-10 whitespace-nowrap mb-1 pointer-events-none">
-                  {formatarMoeda(item.valor)}
+          <div className="overflow-x-auto custom-scrollbar w-full pb-2">
+            <div className="flex items-end justify-between gap-2 sm:gap-3 h-52 px-1 border-b border-zinc-200 dark:border-zinc-800/50 pb-2 mt-4 min-w-[500px]">
+              {projecao.map((item, i) => (
+                <div key={i} className="flex-1 flex flex-col items-center justify-end gap-2 h-full group min-w-[32px]">
+                  <div className="opacity-0 group-hover:opacity-100 transition-opacity text-[11px] font-medium bg-zinc-900 dark:bg-zinc-800 text-white px-2 py-1 rounded shadow-md z-10 whitespace-nowrap mb-1 pointer-events-none">
+                    {formatarMoeda(item.valor)}
+                  </div>
+                  <div 
+                    className={`w-full rounded-t-md transition-all duration-500 relative flex justify-center ${item.valor === 0 ? 'bg-zinc-200 dark:bg-zinc-800/40' : 'bg-blue-500/80 dark:bg-blue-600/70 group-hover:bg-blue-600 dark:group-hover:bg-blue-500'}`} 
+                    style={{ height: `${item.valor === 0 ? 4 : Math.max(item.height, 8)}%` }}
+                  />
+                  <span className="text-[10px] text-zinc-500 dark:text-zinc-400 uppercase font-medium truncate max-w-full">
+                    {item.mes}
+                  </span>
                 </div>
-                <div 
-                  className={`w-full max-w-[2.25rem] rounded-t-md transition-all duration-500 relative flex justify-center ${item.valor === 0 ? 'bg-zinc-200 dark:bg-zinc-800/40' : 'bg-blue-500/80 dark:bg-blue-600/70 group-hover:bg-blue-600 dark:group-hover:bg-blue-500'}`} 
-                  style={{ height: `${item.valor === 0 ? 4 : Math.max(item.height, 8)}%` }}
-                />
-                <span className="text-[10px] text-zinc-500 dark:text-zinc-400 uppercase font-medium truncate max-w-full">
-                  {item.mes}
-                </span>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -499,7 +501,7 @@ function AbaClientes() {
 
   return (
     <div className="animate-slide-up duration-500">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
         <div className="bg-white dark:bg-[#121214] p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-sm flex items-center gap-4">
           <div className="p-2.5 bg-blue-100 dark:bg-blue-900/20 text-blue-600 dark:text-blue-500 rounded-full"><Users size={20}/></div>
           <div><p className="text-zinc-500 dark:text-zinc-400 text-sm">Clientes Registados</p><h3 className="text-2xl font-bold text-zinc-900 dark:text-white mt-0.5">{clientes.length}</h3></div>

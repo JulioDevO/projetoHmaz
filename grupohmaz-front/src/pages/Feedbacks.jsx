@@ -86,7 +86,7 @@ export default function Feedbacks() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
+    <div className="max-w-5xl mx-auto space-y-6 px-4 sm:px-6 py-4">
       {/* Cabeçalho */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white dark:bg-[#121214] p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-sm transition-colors">
         <div>
@@ -102,7 +102,7 @@ export default function Feedbacks() {
         {user?.role === 'admin' && (
           <button
             onClick={() => setIsModalOpen(true)}
-            className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-[#0a0a0a]"
+            className="flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white w-full sm:w-auto rounded-lg font-medium transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-[#0a0a0a]"
           >
             <Plus size={18} />
             Nova Sugestão
@@ -160,7 +160,7 @@ export default function Feedbacks() {
       {/* Modal de Criação */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white dark:bg-[#121214] border border-zinc-200 dark:border-zinc-800 w-full max-w-md rounded-2xl shadow-xl flex flex-col overflow-hidden animate-in zoom-in-95 duration-200">
+          <div className="bg-white dark:bg-[#121214] border border-zinc-200 dark:border-zinc-800 w-[92vw] max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl shadow-xl flex flex-col animate-in zoom-in-95 duration-200">
             
             {/* O cabeçalho agora só aparece se não estiver no estado de sucesso */}
             {!isSuccess && (
@@ -190,7 +190,7 @@ export default function Feedbacks() {
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="p-5 flex flex-col gap-4">
+              <form onSubmit={handleSubmit} className="p-5 flex flex-col gap-4 grid grid-cols-1">
                 
                 {/* Alerta de Erro */}
                 {errorMessage && (
@@ -208,7 +208,7 @@ export default function Feedbacks() {
                     onChange={(e) => setTitulo(e.target.value)}
                     disabled={isSubmitting}
                     placeholder="Ex: Novo filtro na tela de pedidos"
-                    className="w-full bg-zinc-50 dark:bg-[#0a0a0a] border border-zinc-300 dark:border-zinc-800 text-zinc-900 dark:text-white text-sm rounded-lg p-2.5 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 disabled:opacity-60"
+                    className="w-full bg-zinc-50 dark:bg-[#0a0a0a] border border-zinc-300 dark:border-zinc-800 text-zinc-900 dark:text-white text-base sm:text-sm rounded-lg p-3 sm:p-2.5 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 disabled:opacity-60"
                   />
                 </div>
                 
@@ -221,23 +221,23 @@ export default function Feedbacks() {
                     onChange={(e) => setDescricao(e.target.value)}
                     disabled={isSubmitting}
                     placeholder="Descreva a alteração ou melhoria desejada..."
-                    className="w-full bg-zinc-50 dark:bg-[#0a0a0a] border border-zinc-300 dark:border-zinc-800 text-zinc-900 dark:text-white text-sm rounded-lg p-2.5 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none disabled:opacity-60"
+                    className="w-full bg-zinc-50 dark:bg-[#0a0a0a] border border-zinc-300 dark:border-zinc-800 text-zinc-900 dark:text-white text-base sm:text-sm rounded-lg p-3 sm:p-2.5 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none disabled:opacity-60"
                   />
                 </div>
                 
-                <div className="mt-2 pt-4 border-t border-zinc-200 dark:border-zinc-800/80 flex justify-end gap-3">
+                <div className="mt-2 pt-4 border-t border-zinc-200 dark:border-zinc-800/80 flex flex-col-reverse sm:flex-row justify-end gap-3">
                   <button 
                     type="button" 
                     onClick={() => setIsModalOpen(false)}
                     disabled={isSubmitting}
-                    className="px-4 py-2 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-zinc-500 disabled:opacity-50"
+                    className="w-full sm:w-auto px-4 py-2.5 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-zinc-500 disabled:opacity-50"
                   >
                     Cancelar
                   </button>
                   <button 
                     type="submit"
                     disabled={isSubmitting || !titulo.trim() || !descricao.trim()}
-                    className="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg flex items-center gap-2 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-[#121214] disabled:opacity-60 disabled:cursor-not-allowed shadow-sm"
+                    className="w-full sm:w-auto px-4 py-2.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg flex items-center justify-center gap-2 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-[#121214] disabled:opacity-60 disabled:cursor-not-allowed shadow-sm"
                   >
                     {isSubmitting ? (
                       <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />

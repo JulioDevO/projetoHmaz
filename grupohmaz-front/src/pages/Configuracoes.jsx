@@ -116,9 +116,9 @@ export default function Configuracoes() {
   };
 
   return (
-    <div className="flex flex-col w-full h-full text-zinc-900 dark:text-zinc-100 transition-colors duration-300 relative">
+    <div className="flex flex-col w-full h-full text-zinc-900 dark:text-zinc-100 transition-colors duration-300 relative px-4 sm:px-6 py-4">
       
-      <div className="flex justify-between items-center mb-6 px-2">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <div>
           <h2 className="text-2xl font-semibold text-zinc-900 dark:text-white">Configurações</h2>
           <p className="text-zinc-500 dark:text-zinc-400 text-sm mt-1">Gestão de utilizadores, equipas e níveis de acesso ao ERP</p>
@@ -126,7 +126,7 @@ export default function Configuracoes() {
 
         <button 
           onClick={() => setIsModalOpen(true)}
-          className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-lg font-medium transition-colors text-sm shadow-sm cursor-pointer"
+          className="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white w-full sm:w-auto px-4 py-2.5 rounded-lg font-medium transition-colors text-sm shadow-sm cursor-pointer"
         >
           <UserPlus size={18} />
           Convidar Utilizador
@@ -165,12 +165,12 @@ export default function Configuracoes() {
                           value={editNome}
                           onChange={(e) => setEditNome(e.target.value)}
                           placeholder="Nome do Utilizador"
-                          className="flex-1 bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-md px-3 py-2 text-sm text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                          className="flex-1 bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-md px-3 py-2.5 sm:py-2 text-base sm:text-sm text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
                         />
                         <select
                           value={editNivelAcesso}
                           onChange={(e) => setEditNivelAcesso(e.target.value)}
-                          className="flex-1 bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-md px-3 py-2 text-sm text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 cursor-pointer"
+                          className="flex-1 bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-md px-3 py-2.5 sm:py-2 text-base sm:text-sm text-zinc-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 cursor-pointer"
                         >
                           <option value="operador">Operador</option>
                           <option value="admin">Administrador</option>
@@ -237,15 +237,15 @@ export default function Configuracoes() {
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setIsModalOpen(false)} aria-hidden="true" />
-          <div className="relative bg-white dark:bg-[#121214] border border-zinc-200 dark:border-zinc-800 rounded-xl p-6 w-full max-w-lg shadow-xl z-10">
-            <div className="flex justify-between items-center mb-4">
+          <div className="relative bg-white dark:bg-[#121214] border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 sm:p-6 w-[92vw] max-w-lg max-h-[90dvh] overflow-y-auto shadow-xl z-10">
+            <div className="flex justify-between items-center mb-4 pb-2 border-b border-zinc-200 dark:border-zinc-800">
               <h3 className="text-lg font-semibold text-zinc-900 dark:text-white">Convidar Novo Utilizador</h3>
               <button onClick={() => setIsModalOpen(false)} aria-label="Fechar modal" className="text-zinc-400 hover:text-zinc-700 dark:hover:text-white cursor-pointer p-1 rounded-md">
                 <X size={20} />
               </button>
             </div>
             
-            <form onSubmit={handleConvidarUtilizador} className="space-y-4">
+            <form onSubmit={handleConvidarUtilizador} className="space-y-4 grid grid-cols-1">
               <div>
                 <label className="block text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-1">E-mail do Utilizador</label>
                 <input
@@ -255,7 +255,7 @@ export default function Configuracoes() {
                   disabled={enviandoConvite}
                   value={novoEmail}
                   onChange={(e) => setNovoEmail(e.target.value)}
-                  className="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-md px-3 py-2 text-sm text-zinc-900 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                  className="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-md px-3 py-2.5 text-base sm:text-sm text-zinc-900 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
                   placeholder="exemplo@grupohmaz.com"
                 />
               </div>
@@ -267,7 +267,7 @@ export default function Configuracoes() {
                   disabled={enviandoConvite}
                   value={novoNome}
                   onChange={(e) => setNovoNome(e.target.value)}
-                  className="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-md px-3 py-2 text-sm text-zinc-900 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                  className="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-md px-3 py-2.5 text-base sm:text-sm text-zinc-900 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
                   placeholder="Ex: Júlio Santos"
                 />
               </div>
@@ -277,7 +277,7 @@ export default function Configuracoes() {
                   disabled={enviandoConvite}
                   value={novoNivelAcesso}
                   onChange={(e) => setNovoNivelAcesso(e.target.value)}
-                  className="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-md px-3 py-2 text-sm text-zinc-900 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-blue-500/50 cursor-pointer"
+                  className="w-full bg-zinc-50 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-md px-3 py-2.5 text-base sm:text-sm text-zinc-900 dark:text-zinc-200 focus:outline-none focus:ring-2 focus:ring-blue-500/50 cursor-pointer"
                 >
                   <option value="operador">Operador</option>
                   <option value="admin">Administrador</option>
@@ -285,18 +285,18 @@ export default function Configuracoes() {
                 </select>
               </div>
               
-              <div className="flex justify-end gap-3 mt-6 pt-2 border-t border-zinc-200 dark:border-zinc-800">
+              <div className="flex flex-col-reverse sm:flex-row justify-end gap-3 mt-6 pt-4 border-t border-zinc-200 dark:border-zinc-800">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 rounded-lg text-sm font-medium bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-300 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
+                  className="w-full sm:w-auto px-4 py-2.5 rounded-lg text-sm font-medium bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-300 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={enviandoConvite}
-                  className="px-4 py-2 rounded-lg text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition-colors disabled:opacity-50 cursor-pointer shadow-sm"
+                  className="w-full sm:w-auto px-4 py-2.5 rounded-lg text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition-colors disabled:opacity-50 cursor-pointer shadow-sm"
                 >
                   {enviandoConvite ? 'A enviar...' : 'Enviar Convite'}
                 </button>

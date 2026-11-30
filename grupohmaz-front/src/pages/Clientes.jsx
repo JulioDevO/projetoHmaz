@@ -201,7 +201,7 @@ export default function Clientes() {
                       {(user?.role === 'admin' || user?.role === 'dev') && (
                         <button 
                           onClick={() => abrirModal(cliente)}
-                          className="text-blue-600 dark:text-blue-500 hover:text-blue-700 dark:hover:text-blue-400 p-1.5 rounded-md hover:bg-blue-50 dark:hover:bg-blue-500/10 transition-colors inline-flex cursor-pointer"
+                          className="text-blue-600 dark:text-blue-500 hover:text-blue-700 dark:hover:text-blue-400 p-2 rounded-md hover:bg-blue-50 dark:hover:bg-blue-500/10 transition-colors inline-flex items-center justify-center cursor-pointer min-h-[36px] min-w-[36px]"
                           title="Editar Cliente"
                         >
                           <Edit2 size={16} />

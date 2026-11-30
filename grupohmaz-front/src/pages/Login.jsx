@@ -39,7 +39,7 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-[#0a0a0a] flex flex-col justify-center py-12 sm:px-6 lg:px-8 transition-colors duration-300">
+    <div className="min-h-screen bg-zinc-50 dark:bg-[#0a0a0a] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-300">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <div className="flex justify-center text-blue-600 dark:text-blue-500">
           <Hexagon size={48} />
@@ -49,7 +49,7 @@ export default function Login() {
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white dark:bg-[#121214] py-8 px-4 shadow-sm sm:rounded-xl border border-zinc-200 dark:border-zinc-800 sm:px-10 transition-colors duration-300">
+        <div className="bg-white dark:bg-[#121214] py-8 px-5 sm:px-10 shadow-sm rounded-2xl sm:rounded-xl border border-zinc-200 dark:border-zinc-800 transition-colors duration-300">
           
           {erro && (
             <div className="mb-6 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 rounded-md p-3 flex items-center gap-2 text-red-600 dark:text-red-400 text-sm">
@@ -58,7 +58,7 @@ export default function Login() {
             </div>
           )}
 
-          <form className="space-y-6" onSubmit={handleLogin}>
+          <form className="space-y-6 grid grid-cols-1" onSubmit={handleLogin}>
             <div>
               <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">E-mail Corporativo</label>
               <div className="mt-1 relative rounded-md shadow-sm">
@@ -70,7 +70,7 @@ export default function Login() {
                   required 
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-md pl-10 p-2.5 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-blue-500 dark:focus:border-blue-500 transition-colors" 
+                  className="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-md py-3 sm:py-2.5 pl-10 pr-4 text-base sm:text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-blue-500 dark:focus:border-blue-500 transition-colors" 
                   placeholder="seu.email@hmaz.com" 
                 />
               </div>
@@ -87,7 +87,7 @@ export default function Login() {
                   required 
                   value={senha}
                   onChange={(e) => setSenha(e.target.value)}
-                  className="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-md pl-10 p-2.5 text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-blue-500 dark:focus:border-blue-500 transition-colors" 
+                  className="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 rounded-md py-3 sm:py-2.5 pl-10 pr-4 text-base sm:text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-blue-500 dark:focus:border-blue-500 transition-colors" 
                   placeholder="••••••••" 
                 />
               </div>
@@ -97,7 +97,7 @@ export default function Login() {
               <button 
                 type="submit" 
                 disabled={loading}
-                className="w-full flex justify-center py-2.5 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors items-center cursor-pointer disabled:opacity-70"
+                className="w-full flex justify-center py-3 sm:py-2.5 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors items-center cursor-pointer disabled:opacity-70"
               >
                 {loading ? 'A verificar...' : 'Entrar no Sistema'} <ArrowRight className="ml-2 h-5 w-5" />
               </button>
