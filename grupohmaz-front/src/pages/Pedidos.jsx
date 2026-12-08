@@ -21,6 +21,15 @@ export default function Pedidos() {
 
   const [modoTV, setModoTV] = useState(false);
   const [copiado, setCopiado] = useState(false);
+  const [isTouch, setIsTouch] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(pointer: coarse)');
+    setIsTouch(mediaQuery.matches);
+    const listener = (e) => setIsTouch(e.matches);
+    mediaQuery.addEventListener('change', listener);
+    return () => mediaQuery.removeEventListener('change', listener);
+  }, []);
 
   async function carregarPedidos() {
     try {
@@ -246,27 +255,30 @@ export default function Pedidos() {
                           )}
                         </div>
                       </div>
-                      <div className="flex items-center justify-between border-t border-zinc-200 dark:border-zinc-800/80 pt-2 mt-2">
-                        <button
-                          onClick={(e) => mudarStatusRapido(e, pedido, coluna.id, -1)}
-                          disabled={coluna.id === colunasIniciais[0].id}
-                          className="flex items-center gap-1 text-[11px] text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 disabled:opacity-30 disabled:pointer-events-none py-1 px-2 rounded bg-zinc-200/50 dark:bg-zinc-800/50 cursor-pointer"
-                          title="Mover para etapa anterior"
-                        >
-                          <ChevronLeft size={13} /> Anterior
-                        </button>
 
-                        <span className="text-[10px] text-zinc-400 dark:text-zinc-500 hidden sm:inline">Toque rápido</span>
+                      {isTouch && (
+                        <div className="flex items-center justify-between border-t border-zinc-200 dark:border-zinc-800/80 pt-2 mt-2">
+                          <button
+                            onClick={(e) => mudarStatusRapido(e, pedido, coluna.id, -1)}
+                            disabled={coluna.id === colunasIniciais[0].id}
+                            className="flex items-center gap-1 text-[11px] text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 disabled:opacity-30 disabled:pointer-events-none py-1 px-2 rounded bg-zinc-200/50 dark:bg-zinc-800/50 cursor-pointer"
+                            title="Mover para etapa anterior"
+                          >
+                            <ChevronLeft size={13} /> Anterior
+                          </button>
 
-                        <button
-                          onClick={(e) => mudarStatusRapido(e, pedido, coluna.id, 1)}
-                          disabled={coluna.id === colunasIniciais[colunasIniciais.length - 1].id}
-                          className="flex items-center gap-1 text-[11px] text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 disabled:opacity-30 disabled:pointer-events-none py-1 px-2 rounded bg-zinc-200/50 dark:bg-zinc-800/50 cursor-pointer"
-                          title="Mover para próxima etapa"
-                        >
-                          Próxima <ChevronRight size={13} />
-                        </button>
-                      </div>
+                          <span className="text-[10px] text-zinc-400 dark:text-zinc-500 hidden sm:inline">Toque rápido</span>
+
+                          <button
+                            onClick={(e) => mudarStatusRapido(e, pedido, coluna.id, 1)}
+                            disabled={coluna.id === colunasIniciais[colunasIniciais.length - 1].id}
+                            className="flex items-center gap-1 text-[11px] text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 disabled:opacity-30 disabled:pointer-events-none py-1 px-2 rounded bg-zinc-200/50 dark:bg-zinc-800/50 cursor-pointer"
+                            title="Mover para próxima etapa"
+                          >
+                            Próxima <ChevronRight size={13} />
+                          </button>
+                        </div>
+                      )}
 
                       <div className="flex justify-between items-center text-[11px] border-t border-zinc-200 dark:border-zinc-800/80 pt-2.5 mt-2 text-zinc-500 dark:text-zinc-400">
                         <span className="flex items-center gap-1"><Calendar size={12} /> {pedido.prazo}</span>

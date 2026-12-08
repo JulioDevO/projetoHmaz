@@ -76,9 +76,9 @@ export default function DashboardShell() {
       {/* BARRA LATERAL / GAVETA SLIDE-OVER (Mobile/Tablet & Desktop) */}
       <aside 
         className={`
-          fixed md:relative inset-y-0 left-0 z-50 flex flex-col justify-between bg-white dark:bg-[#121214] border-r border-zinc-200 dark:border-zinc-800 transition-transform duration-300 ease-in-out shrink-0
+          fixed md:relative inset-y-0 left-0 z-50 flex flex-col justify-between bg-white dark:bg-[#121214] border-r border-zinc-200 dark:border-zinc-800 transition-all duration-300 ease-in-out shrink-0
           ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'} md:translate-x-0 
-          w-[85%] max-w-[320px] md:w-64 ${isCollapsed ? 'md:w-20' : 'md:w-64'}
+          w-[85%] max-w-[320px] ${isCollapsed ? 'md:w-20 md:max-w-[80px]' : 'md:w-64 md:max-w-[256px]'}
           shadow-2xl md:shadow-none
         `}
       >
