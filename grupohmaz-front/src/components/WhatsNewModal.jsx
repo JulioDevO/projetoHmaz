@@ -3,7 +3,7 @@ import { X, Sparkles, CheckCircle2 } from 'lucide-react';
 
 export default function WhatsNewModal({ forceOpen, onClose }) {
   const [isOpen, setIsOpen] = useState(false);
-  const CURRENT_VERSION = 'hmaz_v1.2';
+  const CURRENT_VERSION = 'hmaz_v1.3';
 
   useEffect(() => {
     const isSeen = localStorage.getItem(CURRENT_VERSION);
@@ -45,6 +45,18 @@ export default function WhatsNewModal({ forceOpen, onClose }) {
         </div>
 
         <div className="p-5 sm:p-6 space-y-4 overflow-y-auto">
+          <div className="flex gap-3">
+            <CheckCircle2 size={20} className="text-emerald-500 shrink-0 mt-0.5" />
+            <div>
+              <h3 className="font-semibold text-zinc-900 dark:text-zinc-100 text-sm">
+                Acesso via Smartphones e Tablets
+              </h3>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+                Agora o sistema é totalmente responsivo e conta com controles de toque rápido para gerenciar pedidos, clientes e máquinas de qualquer lugar.
+              </p>
+            </div>
+          </div>
+
           <div className="flex gap-3">
             <CheckCircle2 size={20} className="text-emerald-500 shrink-0 mt-0.5" />
             <div>
